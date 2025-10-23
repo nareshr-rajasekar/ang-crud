@@ -1,0 +1,40 @@
+<div>
+    <div>
+        <h2>Welcome to Angular CRUD Application</h2>
+    </div>
+    <div>
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+            <div>
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" formControlName="name"/>
+            </div>
+            <div>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" formControlName="email"/>
+            </div>
+            <div>
+                <button type="submit" [disabled]="form.invalid">Submit</button>
+            </div>
+        </form>
+    </div>
+    <div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let emp of employees; let i = index">
+                    <td>{{ emp?.name }}</td>
+                     <td>{{ emp?.email }}</td>
+                     <td (click)="handleEdit(i)">Edit</td>
+                     <td (click)="handleRemove(i)">DEL</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
